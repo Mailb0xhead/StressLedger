@@ -20,9 +20,9 @@ function severityLabel(v: number) {
   return "CRITICAL · CONSUMES";
 }
 function severityColor(v: number) {
-  if (v < 50) return "#97C459";
-  if (v < 75) return "#EF9F27";
-  return "#E24B4A";
+  if (v < 50) return "var(--g700)";
+  if (v < 75) return "var(--amber)";
+  return "var(--red)";
 }
 
 export default function LogBomb({ addBomb, bombs }: { addBomb: (b: BombInstance) => void; bombs: BombInstance[] }) {
@@ -179,7 +179,7 @@ export default function LogBomb({ addBomb, bombs }: { addBomb: (b: BombInstance)
 
         <div className="active-blasts">
           <div className="ab-title">ACTIVE BLASTS <span className="count">{bombs.length}</span></div>
-          {bombs.length === 0 && <div style={{ fontSize: 10, color: "#3B6D11", letterSpacing: "0.12em" }}>NO ACTIVE BOMBS · ALL CLEAR</div>}
+          {bombs.length === 0 && <div style={{ fontSize: 13, color: "var(--g300)", letterSpacing: "0.12em" }}>NO ACTIVE BOMBS · ALL CLEAR</div>}
           {bombs.map(b => {
             const r = RADII.find(rr => rr.key === b.radius) || RADII[2];
             const elapsed = Math.max(0, (Date.now() - new Date(b.loggedAt).getTime()) / (1000 * 60 * 60 * 24));
@@ -191,7 +191,7 @@ export default function LogBomb({ addBomb, bombs }: { addBomb: (b: BombInstance)
                   <span className="blast-meta">SEV {b.severity} · {b.radius}</span>
                 </div>
                 <div className="blast-radius-bar"><div className="fill" style={{ width: `${pct}%` }} /></div>
-                <div style={{ fontSize: 8, color: "#3B6D11", letterSpacing: "0.1em", marginTop: 4 }}>
+                <div style={{ fontSize: 11, color: "var(--g300)", letterSpacing: "0.1em", marginTop: 4 }}>
                   CLEARS {b.clearsOn?.toUpperCase?.() || b.clearsOn}
                 </div>
               </div>
@@ -201,7 +201,7 @@ export default function LogBomb({ addBomb, bombs }: { addBomb: (b: BombInstance)
 
         <div className="form-card" style={{ borderColor: "#2a4a18" }}>
           <div className="fl">PROTOCOL · <em>after logging</em></div>
-          <div style={{ fontSize: 10, color: "#78a83e", letterSpacing: "0.06em", lineHeight: 1.7 }}>
+          <div style={{ fontSize: 13, color: "var(--g600)", letterSpacing: "0.06em", lineHeight: 1.7 }}>
             → Disengage from triggering source for 30 min<br />
             → Pre-allocate recovery time matching radius<br />
             → Add note to journal once acute phase passes<br />

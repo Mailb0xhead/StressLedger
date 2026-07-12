@@ -38,10 +38,10 @@ function StackBudget({ items, type }: { items: any[]; type: TabKey }) {
   const bombTotal = SL_DATA.bombInstances.reduce((s, b) => s + (b.severity / 100) * 5, 0);
   const total = ongoingTotal + projTotal + evtTotal + bombTotal || 1;
   const segs = [
-    { color: "#2a4a18", w: ongoingTotal / total * 100, k: "O" },
-    { color: "#639922", w: projTotal / total * 100, k: "P" },
-    { color: "#EF9F27", w: evtTotal / total * 100, k: "E" },
-    { color: "#E24B4A", w: bombTotal / total * 100, k: "B" },
+    { color: "var(--g200)", w: ongoingTotal / total * 100, k: "O" },
+    { color: "var(--g500)", w: projTotal / total * 100, k: "P" },
+    { color: "var(--amber)", w: evtTotal / total * 100, k: "E" },
+    { color: "var(--red)", w: bombTotal / total * 100, k: "B" },
   ];
 
   let off = 0;
@@ -320,7 +320,7 @@ export default function Stack() {
             </div>
           ))
         ) : (
-          <div style={{ fontSize: 10, color: "#3B6D11", letterSpacing: "0.14em", padding: "8px 0" }}>
+          <div style={{ fontSize: 13, color: "var(--g300)", letterSpacing: "0.14em", padding: "8px 0" }}>
             NO CHANGES YET · EDIT A FIELD TO BEGIN AUDIT TRAIL
           </div>
         ))}

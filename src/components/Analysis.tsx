@@ -173,7 +173,7 @@ export default function Analysis() {
         </div>
 
         <div className="lp-section" style={{ marginTop: "auto", borderTop: "1px solid var(--g100)" }}>
-          <div style={{ fontSize: 8, color: "#3B6D11", letterSpacing: "0.16em", lineHeight: 1.7 }}>
+          <div style={{ fontSize: 11, color: "var(--g300)", letterSpacing: "0.16em", lineHeight: 1.7 }}>
             ENGINE: CLAUDE HAIKU 4.5<br />
             CONTEXT: FULL LEDGER SNAPSHOT<br />
             PRIVACY: SESSION ONLY

@@ -130,7 +130,7 @@ export default function Notes({ zone, setZone, navigateTo }: { zone: number; set
             </div>
             <div className="left-field">
               <div className="lf-label">QUICK GUIDANCE</div>
-              <div style={{ fontSize: 9, color: "#78a83e", lineHeight: 1.7, letterSpacing: "0.04em" }}>
+              <div style={{ fontSize: 12, color: "var(--g600)", lineHeight: 1.7, letterSpacing: "0.04em" }}>
                 The plan is your operating manual.<br />
                 Edit any section by clicking <span style={{ color: "#C0DD97" }}>EDIT</span>.<br />
                 Reviewed at monthly close.
@@ -165,11 +165,11 @@ export default function Notes({ zone, setZone, navigateTo }: { zone: number; set
                   <div className="ne-body">
                     {c.note !== "-" && <div>{c.note}</div>}
                     {c.hiddenStressor !== "-" && (
-                      <div style={{ marginTop: 6, color: "#EF9F27", fontSize: 10, letterSpacing: "0.06em" }}>
+                      <div style={{ marginTop: 6, color: "var(--amber)", fontSize: 13, letterSpacing: "0.06em" }}>
                         ⚠ HIDDEN: {c.hiddenStressor}
                       </div>
                     )}
-                    {c.note === "-" && c.hiddenStressor === "-" && <div style={{ color: "#3B6D11" }}>—</div>}
+                    {c.note === "-" && c.hiddenStressor === "-" && <div style={{ color: "var(--g300)" }}>—</div>}
                   </div>
                 </div>
               ))}
@@ -206,7 +206,7 @@ export default function Notes({ zone, setZone, navigateTo }: { zone: number; set
                   {editingPlan === ps.key ? (
                     <textarea
                       className="plan-body editing"
-                      style={{ width: "100%", color: "#e8f5c8", fontFamily: "var(--mono)", fontSize: 11, lineHeight: 1.7 }}
+                      style={{ width: "100%", color: "var(--g900)", fontFamily: "var(--mono)", fontSize: 14, lineHeight: 1.7 }}
                       value={plan[ps.key]}
                       onChange={e => setPlan({ ...plan, [ps.key]: e.target.value })}
                       rows={5}
